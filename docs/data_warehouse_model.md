@@ -11,14 +11,17 @@ Silver y Gold.
 ## 2. Arquitectura
 
 ### Bronze
+
 Almacenamiento de los datos originales
 procedentes de archivos CSV.
 
 ### Silver
+
 Limpieza, normalización, tipado de datos
 y validación de integridad referencial.
 
 ### Gold
+
 Modelo dimensional para análisis de ventas,
 pagos, clientes, productos, vendedores
 y satisfacción del cliente.
@@ -45,16 +48,19 @@ y satisfacción del cliente.
 ## 4. Relaciones
 
 ### fact_order_items
+
 - customer_key -> dim_customers
 - product_key -> dim_products
 - seller_key -> dim_sellers
 - date_key -> dim_dates
 
 ### fact_order_payments
+
 - customer_key -> dim_customers
 - date_key -> dim_dates
 
 ### fact_order_reviews
+
 - customer_key -> dim_customers
 - purchase_date_key -> dim_dates
 - review_creation_date_key -> dim_dates
