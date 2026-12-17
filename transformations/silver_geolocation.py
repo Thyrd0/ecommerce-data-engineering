@@ -1,27 +1,9 @@
 
-from pathlib import Path
-import os
-
 import pandas as pd
-from dotenv import load_dotenv
-from sqlalchemy import URL, create_engine, text
+from sqlalchemy import text
 from sqlalchemy.types import String, Float
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(PROJECT_ROOT / ".env")
-
-
-def get_engine():
-    url = URL.create(
-        "postgresql+psycopg",
-        username=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        host="localhost",
-        port=5433,
-        database=os.getenv("POSTGRES_DB"),
-    )
-    return create_engine(url)
+from config.database import get_engine
 
 
 def transform_geolocation(engine):
@@ -130,6 +112,7 @@ def transform_geolocation(engine):
     print(
         "\nTabla silver.geolocation creada correctamente."
     )
+    print(f"Registros agregados a silver.geolocation: {len(df):,}")
 
 
 def main():

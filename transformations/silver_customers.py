@@ -1,26 +1,8 @@
 
-from pathlib import Path
-import os
-
 import pandas as pd
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, URL, text
+from sqlalchemy import text
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(PROJECT_ROOT / ".env")
-
-
-def get_engine():
-    url = URL.create(
-        "postgresql+psycopg",
-        username=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        host="localhost",
-        port=5433,
-        database=os.getenv("POSTGRES_DB"),
-    )
-    return create_engine(url)
+from config.database import get_engine
 
 
 def transform_customers(engine):
@@ -87,6 +69,7 @@ def transform_customers(engine):
     )
 
     print("Tabla silver.customers creada correctamente.")
+    print(f"Registros agregados a silver.customers: {len(df):,}")
 
 
 def main():

@@ -1,15 +1,9 @@
 
-from pathlib import Path
-import os
-
 import pandas as pd
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, URL, text
+from sqlalchemy import text
 from sqlalchemy.types import DateTime, String
 
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-load_dotenv(PROJECT_ROOT / ".env")
+from config.database import get_engine
 
 
 DATE_COLUMNS = [
@@ -19,19 +13,6 @@ DATE_COLUMNS = [
     "order_delivered_customer_date",
     "order_estimated_delivery_date",
 ]
-
-
-def get_engine():
-    url = URL.create(
-        "postgresql+psycopg",
-        username=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        host="localhost",
-        port=5433,
-        database=os.getenv("POSTGRES_DB"),
-    )
-
-    return create_engine(url)
 
 
 def transform_orders(engine):
@@ -112,6 +93,7 @@ def transform_orders(engine):
         )
 
     print("\nTabla silver.orders creada correctamente.")
+    print(f"Registros agregados a silver.orders: {len(df):,}")
 
 
 def main():
